@@ -4,7 +4,7 @@ def compare(obj1: dict | object, obj2: dict | object, ignore=None) -> bool:
     def object_to_dict(obj) -> dict[str, Any]:
         """Convert an object's __slots__ to a dictionary."""
         if hasattr(obj, "__dict__"):
-            return obj.__dict__
+            return vars(obj)
 
         result = {}
         for cls in type(obj).__mro__:
